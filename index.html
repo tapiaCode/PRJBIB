@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Comarapa</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Lucide (iconos) -->
+    <script src="https://unpkg.com/lucide/dist/umd/lucide.min.js"></script>
+    <!-- Carga de lógica modularizada -->
+    <script type="module">
+        // Pasamos las variables de entorno (si existen) al módulo principal
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+       const firebaseConfig = {
+            apiKey: "AIzaSyB8NGVFecmUr4iOIwaYNoxMX32tM-OkI7M",
+            authDomain: "biblioteca-cpa.firebaseapp.com",
+            projectId: "biblioteca-cpa",
+            storageBucket: "biblioteca-cpa.firebasestorage.app",
+            messagingSenderId: "413191522330",
+            appId: "1:413191522330:web:0337cb5e1cbfb326a1e9a3"
+        };
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        import('./src/js/ui.js').then(module => {
+            module.start({ appId, firebaseConfig, initialAuthToken }).catch(err => {
+                console.error('Error arrancando la app modular:', err);
+                const appEl = document.getElementById('app');
+                if (appEl) appEl.innerHTML = `<div class="p-4 text-red-700 bg-red-100 rounded-lg">Error al iniciar la aplicación.</div>`;
+            });
+        }).catch(err => console.error('No se pudo cargar el módulo UI:', err));
+    </script>
+    <!-- Estilos Adicionales -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    </style>
+</head>
+<body class="bg-gray-100">
+    
+    <!-- Contenedor principal de la aplicación -->
+    <div id="app" class="flex items-center justify-center min-h-screen">
+        <!-- Icono de carga inicial -->
+        <svg class="animate-spin h-10 w-10 text-green-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+    </div>
+
+</body>
+</html>
