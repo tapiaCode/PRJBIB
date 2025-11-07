@@ -176,7 +176,7 @@ function renderLandingPage() {
         <!-- Hero Section -->
         <header class="relative bg-green-700 text-white h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
             <div class="absolute inset-0 z-0">
-                <img src="https://placehold.co/1600x900/406D4E/FFFFFF?text=Biblioteca+Comarapa" 
+                <img src="https://th.bing.com/th/id/R.0cf83b70f177bd6e8a4e2b2679c7cf14?rik=%2fyZaiCdQYPgmwA&pid=ImgRaw&r=0" 
                      onerror="this.src='https://placehold.co/1600x900/406D4E/FFFFFF?text=[Imagen+de+la+biblioteca]'"
                      alt="[Imagen de la biblioteca de Comarapa]" class="w-full h-full object-cover opacity-30">
             </div>
